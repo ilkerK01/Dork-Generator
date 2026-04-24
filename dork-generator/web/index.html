@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dork Generator - CTI Command</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="shortcut icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="styles.css?v=6">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo" style="cursor: pointer;"
+            onclick="document.getElementById('nav-intelligence').click()">
+            <div class="logo-embedded" role="img" aria-label="Logo"></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="nav-item active" href="#" id="nav-intelligence" data-page="intelligence">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 13h18" />
+                    <path d="M5 13V9a7 7 0 0 1 14 0v4" />
+                    <circle cx="8" cy="18" r="3" />
+                    <circle cx="16" cy="18" r="3" />
+                    <path d="M11 18h2" />
+                </svg>
+                İstihbarat
+            </a>
+            <a class="nav-item" href="#" id="nav-vault" data-page="vault">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                Kasa
+            </a>
+            <a class="nav-item" href="#" id="nav-settings" data-page="settings">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+                Ayarlar
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a class="nav-item profile-btn" href="#" id="nav-profile" data-page="profile">
+                <div class="profile-avatar" style="background: url('vega-logo.jpg') center/cover no-repeat; border: 1px solid rgba(255,255,255,0.1);">
+                </div>
+                Vega
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left"></div>
+            <div class="topbar-right">
+            </div>
+        </header>
+
+        <div class="content-area page-content" id="page-intelligence">
+            <section class="logo-header">
+                <img src="logo-banner.png" alt="Dork Generator" class="main-logo">
+            </section>
+
+            <div class="modern-tabs">
+                <button class="modern-tab active" id="tab-ready" data-tab="ready" onclick="switchTab('ready')">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Hazır Dorklar
+                </button>
+                <button class="modern-tab" id="tab-custom" data-tab="custom" onclick="switchTab('custom')">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" />
+                    </svg>
+                    Özelleştirilmiş Dorklar
+                </button>
+            </div>
+
+            <div class="tab-content active" id="content-ready">
+                <div class="accordion-item active" id="acc-elite">
+                    <button class="accordion-header" onclick="toggleAccordion('acc-elite')">
+                        <span class="acc-title">Elit Dorklar</span>
+                        <svg class="accordion-icon" viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="elite-dork-list">
+                            <div class="elite-dork-item" onclick="selectEliteDork('intitle:\&quot;index of\&quot; \&quot;*robots.txt\&quot; site:.edu')">intitle:"index of" "*robots.txt" site:.edu</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('site:.edu.tr filetype:xls \&quot;root\&quot; database')">site:.edu.tr filetype:xls "root" database</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('\&quot;isim\&quot; filetype:pdf OR filetype:xlsx OR filetype:docx')">"isim" filetype:pdf OR filetype:xlsx OR filetype:docx</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('intitle: \&quot;access log\&quot; filetype: txt')">intitle: "access log" filetype: txt</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('site:.edu \&quot;phone number\&quot;')">site:.edu "phone number"</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('\&quot;powered by vbulletin\&quot; site:.edu')">"powered by vbulletin" site:.edu</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('site:*.edu.* filetype:template')">site:*.edu.* filetype:template</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('intitle:\&quot;admin console\&quot; inurl:login site:\&quot;*.edu\&quot;|site:\&quot;*.gov\&quot;|site:\&quot;*.net\&quot; -site:*.com -help -guide -documentation -release -notes -configure -support -price -cant')">intitle:"admin console" inurl:login site:"*.edu"|site:"*.gov"|site:"*.net" -site:*.com ...</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('site:.edu filetype:env \&quot;DB_PASSWORD\&quot;')">site:.edu filetype:env "DB_PASSWORD"</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('intitle:\&quot;index of\&quot; \&quot;.git\&quot;')">intitle:"index of" ".git"</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('ext:sql (\&quot;password\&quot;|\&quot;user\&quot;) site:.gov.tr')">ext:sql ("password"|"user") site:.gov.tr</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('inurl:phpinfo.php site:.edu.tr')">inurl:phpinfo.php site:.edu.tr</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('filetype:bak \&quot;config\&quot; site:.edu')">filetype:bak "config" site:.edu</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('intitle:\&quot;index of\&quot; \&quot;id_rsa\&quot; site:.edu')">intitle:"index of" "id_rsa" site:.edu</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('site:.edu.tr filetype:log \&quot;login\&quot; \&quot;password\&quot;')">site:.edu.tr filetype:log "login" "password"</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('inurl:/wp-content/uploads/ \&quot;index of\&quot; site:.edu')">inurl:/wp-content/uploads/ "index of" site:.edu</div>
+                            <div class="elite-dork-item" onclick="selectEliteDork('allinurl:auth_config.json site:.edu')">allinurl:auth_config.json site:.edu</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="acc-files">
+                    <button class="accordion-header" onclick="toggleAccordion('acc-files')">
+                        <span class="acc-title">Dosya Arama</span>
+                        <svg class="accordion-icon" viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="badge-grid">
+                            <button class="dork-badge" onclick="selectDork('filetype:pdf')"
+                                title="PDF dosyalarını ara">PDF</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:doc | filetype:docx')"
+                                title="Word dosyalarını ara">Word</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:xls | filetype:xlsx')"
+                                title="Excel dosyalarını ara">Excel</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:ppt | filetype:pptx')"
+                                title="PowerPoint dosyalarını ara">PowerPoint</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:txt')"
+                                title="Text dosyalarını ara">TXT</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:csv')"
+                                title="CSV dosyalarını ara">CSV</button>
+                            <button class="dork-badge" onclick="selectDork('intitle:\&quot;index of\&quot; \&quot;*robots.txt\&quot; site:.edu')" title="Akademik robots.txt">
+                                Edu Robots</button>
+                            <button class="dork-badge" onclick="selectDork('\&quot;isim\&quot; filetype:pdf OR filetype:xlsx OR filetype:docx')" title="Döküman arama">
+                                Belge Karışık</button>
+                            <button class="dork-badge" onclick="selectDork('site:*.edu.* filetype:template')" title="Şablon dosyaları">
+                                Edu Template</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="acc-login">
+                    <button class="accordion-header" onclick="toggleAccordion('acc-login')">
+                        <span class="acc-title">Login Paneli</span>
+                        <svg class="accordion-icon" viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="badge-grid">
+                            <button class="dork-badge" onclick="selectDork('inurl:login')" title="URL'de login">URL
+                                Login</button>
+                            <button class="dork-badge" onclick="selectDork('intitle:&quot;login&quot;')"
+                                title="Başlıkta login">Title Login</button>
+                            <button class="dork-badge" onclick="selectDork('inurl:signin')" title="Sign in sayfaları">
+                                Sign In</button>
+                            <button class="dork-badge" onclick="selectDork('intitle:&quot;sign in&quot;')"
+                                title="Başlıkta sign in">Title Sign In</button>
+                            <button class="dork-badge" onclick="selectDork('inurl:auth')" title="Auth sayfaları">
+                                Auth</button>
+                            <button class="dork-badge"
+                                onclick="selectDork('intext:&quot;username&quot; intext:&quot;password&quot;')"
+                                title="Username/Password formları">User/Pass Form</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="acc-db">
+                    <button class="accordion-header" onclick="toggleAccordion('acc-db')">
+                        <span class="acc-title">Veritabanı Dosyaları</span>
+                        <svg class="accordion-icon" viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="badge-grid">
+                            <button class="dork-badge" onclick="selectDork('filetype:sql')" title="SQL dosyaları">
+                                SQL</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:db')" title="DB dosyaları">
+                                DB</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:mdb')" title="Access veritabanı">
+                                MDB</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:sqlite')"
+                                title="SQLite dosyaları">SQLite</button>
+                            <button class="dork-badge" onclick="selectDork('ext:sql &quot;INSERT INTO&quot;')"
+                                title="SQL dump">SQL Dump</button>
+                            <button class="dork-badge" onclick="selectDork('ext:sql &quot;CREATE TABLE&quot;')"
+                                title="SQL schema">SQL Schema</button>
+                            <button class="dork-badge" onclick="selectDork('site:.edu.tr filetype:xls \&quot;root\&quot; database')" title="Edu.tr veritabanı">
+                                Edu.tr DB</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="acc-admin">
+                    <button class="accordion-header" onclick="toggleAccordion('acc-admin')">
+                        <span class="acc-title">Admin Paneli</span>
+                        <svg class="accordion-icon" viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="badge-grid">
+                            <button class="dork-badge" onclick="selectDork('inurl:admin')" title="URL'de admin">Admin
+                                URL</button>
+                            <button class="dork-badge" onclick="selectDork('intitle:&quot;admin panel&quot;')"
+                                title="Admin panel">Admin Panel</button>
+                            <button class="dork-badge" onclick="selectDork('inurl:administrator')"
+                                title="Administrator">Administrator</button>
+                            <button class="dork-badge" onclick="selectDork('intitle:&quot;dashboard&quot;')"
+                                title="Dashboard">Dashboard</button>
+                            <button class="dork-badge" onclick="selectDork('inurl:wp-admin')" title="WordPress admin">
+                                WP Admin</button>
+                            <button class="dork-badge" onclick="selectDork('inurl:phpmyadmin')" title="phpMyAdmin">
+                                phpMyAdmin</button>
+                            <button class="dork-badge" onclick="selectDork('intitle:\&quot;admin console\&quot; inurl:login site:\&quot;*.edu\&quot;|site:\&quot;*.gov\&quot;|site:\&quot;*.net\&quot; -site:*.com -help -guide -documentation -release -notes -configure -support -price -cant')" title="Gelişmiş Admin Paneli">
+                                Advanced Admin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="acc-log">
+                    <button class="accordion-header" onclick="toggleAccordion('acc-log')">
+                        <span class="acc-title">Log Dosyaları</span>
+                        <svg class="accordion-icon" viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="badge-grid">
+                            <button class="dork-badge" onclick="selectDork('filetype:log')" title="Log dosyaları">
+                                LOG</button>
+                            <button class="dork-badge" onclick="selectDork('ext:log &quot;error&quot;')"
+                                title="Error logları">Error</button>
+                            <button class="dork-badge" onclick="selectDork('ext:log &quot;warning&quot;')"
+                                title="Warning logları">Warning</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:log intext:&quot;password&quot;')"
+                                title="Password logları">Password Logs</button>
+                            <button class="dork-badge" onclick="selectDork('ext:log &quot;access&quot;')"
+                                title="Access logları">Access</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:log intext:&quot;failed&quot;')"
+                                title="Failed login logları">Failed Login</button>
+                            <button class="dork-badge" onclick="selectDork('intitle: \&quot;access log\&quot; filetype: txt')" title="Access logları">
+                                Access TXT</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="acc-backup">
+                    <button class="accordion-header" onclick="toggleAccordion('acc-backup')">
+                        <span class="acc-title">Backup Dosyaları</span>
+                        <svg class="accordion-icon" viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="badge-grid">
+                            <button class="dork-badge" onclick="selectDork('filetype:bak')" title="BAK dosyaları">
+                                BAK</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:old')" title="OLD dosyaları">
+                                OLD</button>
+                            <button class="dork-badge" onclick="selectDork('filetype:backup')"
+                                title="Backup dosyaları">Backup</button>
+                            <button class="dork-badge" onclick="selectDork('ext:zip &quot;backup&quot;')"
+                                title="Backup ZIP">ZIP</button>
+                            <button class="dork-badge" onclick="selectDork('ext:tar.gz &quot;backup&quot;')"
+                                title="Backup TAR.GZ">TAR.GZ</button>
+                            <button class="dork-badge" onclick="selectDork('inurl:backup')" title="Backup dizini">
+                                Backup Dir</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="acc-sensitive">
+                    <button class="accordion-header" onclick="toggleAccordion('acc-sensitive')">
+                        <span class="acc-title">Hassas Bilgiler</span>
+                        <svg class="accordion-icon" viewBox="0 0 24 24">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="badge-grid">
+                            <button class="dork-badge" onclick="selectDork('site:.edu \&quot;phone number\&quot;')" title="Telefon numaraları">
+                                Telefon (Edu)</button>
+                            <button class="dork-badge" onclick="selectDork('\&quot;powered by vbulletin\&quot; site:.edu')" title="vBulletin forumlar">
+                                vBulletin (Edu)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="content-custom">
+                <div class="operator-card">
+                    <h3 class="operator-title">Google Dork Operatörleri</h3>
+                    <p class="operator-subtitle">Operatörlere tıklayarak seçin, birden fazla seçebilirsiniz</p>
+                    <div class="operator-grid-modern">
+                        <button class="operator-chip" onclick="addOp('site:')"
+                            title="Belirli bir sitede ara">site:</button>
+                        <button class="operator-chip" onclick="addOp('filetype:')"
+                            title="Belirli dosya uzantısı">filetype:</button>
+                        <button class="operator-chip" onclick="addOp('ext:')" title="Dosya uzantısı">ext:</button>
+                        <button class="operator-chip" onclick="addOp('intitle:')"
+                            title="Sayfa başlığında kelime">intitle:</button>
+                        <button class="operator-chip" onclick="addOp('allintitle:')"
+                            title="Başlıkta tüm kelimeler">allintitle:</button>
+                        <button class="operator-chip" onclick="addOp('inurl:')"
+                            title="URL içinde kelime">inurl:</button>
+                        <button class="operator-chip" onclick="addOp('allinurl:')"
+                            title="URL içinde tüm kelimeler">allinurl:</button>
+                        <button class="operator-chip" onclick="addOp('intext:')"
+                            title="Sayfa içeriğinde kelime">intext:</button>
+                        <button class="operator-chip" onclick="addOp('allintext:')"
+                            title="İçerikte tüm kelimeler">allintext:</button>
+                        <button class="operator-chip" onclick="addOp('inanchor:')"
+                            title="Link metninde">inanchor:</button>
+                        <button class="operator-chip" onclick="addOp('cache:')" title="Google önbelleği">cache:</button>
+                        <button class="operator-chip" onclick="addOp('related:')"
+                            title="Benzer siteler">related:</button>
+                        <button class="operator-chip" onclick="addOp('link:')"
+                            title="Siteye link verenler">link:</button>
+                        <button class="operator-chip" onclick="addOp('info:')"
+                            title="Site hakkında bilgi">info:</button>
+                        <button class="operator-chip" onclick="addOp('define:')" title="Tanım">define:</button>
+                        <button class="operator-chip" onclick="addOp('stocks:')" title="Hisse bilgisi">stocks:</button>
+                        <button class="operator-chip" onclick="addOp('weather:')" title="Hava durumu">weather:</button>
+                        <button class="operator-chip" onclick="addOp('map:')" title="Harita sonucu">map:</button>
+                        <button class="operator-chip" onclick="addOp('movie:')" title="Film bilgisi">movie:</button>
+                        <button class="operator-chip" onclick="addOp('source:')" title="Haber kaynağı">source:</button>
+                        <button class="operator-chip" onclick="addOp('around(5)')"
+                            title="Kelimeler arası mesafe">around(N)</button>
+                        <button class="operator-chip" onclick="addOp(' OR ')" title="Mantıksal VEYA">OR</button>
+                        <button class="operator-chip" onclick="addOp(' AND ')" title="Mantıksal VE">AND</button>
+                        <button class="operator-chip" onclick="addOp('&quot;&quot;')" title="Tam eşleşme">""
+                            Exact</button>
+                        <button class="operator-chip" onclick="addOp(' - ')" title="Hariç tut">-
+                            Exclude</button>
+                        <button class="operator-chip" onclick="addOp('*')" title="Joker karakter">*
+                            Wildcard</button>
+                    </div>
+                    <div class="operator-preview">
+                        <textarea id="custom-ops" class="ops-textarea"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="target-section-modern">
+                <label class="modern-label">Hedef</label>
+                <input type="text" id="target-main" class="modern-input">
+            </div>
+
+            <div class="action-section">
+                <button class="btn-generate-modern" id="btn-gen">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                    </svg>
+                    Dork Oluştur
+                </button>
+            </div>
+
+            <div class="output-section-modern">
+                <label class="modern-label">Oluşturulan Dork (Düzenlenebilir)</label>
+                <textarea id="output-dork" class="output-textarea" placeholder="Dork burada görünecek..."></textarea>
+                <div style="display: flex; gap: 12px; margin-top: 16px;">
+                    <button class="btn-copy-modern" id="btn-copy" style="margin-top: 0;">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="9" y="9" width="13" height="13" rx="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                        Kopyala
+                    </button>
+                    <button class="btn-copy-modern" id="btn-save-vault" style="margin-top: 0; border-color: #00A8E8; color: #00A8E8; background: rgba(0, 168, 232, 0.1);">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <polyline points="17 21 17 13 7 13 7 21"/>
+                            <polyline points="7 3 7 8 15 8"/>
+                        </svg>
+                        Kaydet
+                    </button>
+                    <button class="btn-copy-modern" id="btn-clear-all" onclick="clearAll()" style="margin-top: 0; border-color: var(--accent-red); color: var(--accent-red); background: rgba(var(--accent-red-rgb), 0.1);">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Temizle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area page-content" id="page-vault" style="display:none">
+            <section class="hero" style="padding-bottom: 20px;">
+                <h1>Dork Kasası</h1>
+                <p>Yıldızladığınız ve favori dorklarınız hızlı erişim için burada güvenle saklanır.</p>
+            </section>
+            <section class="template-builder">
+                <div class="results-header"
+                    style="border:none; padding:0 0 16px 0; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <div class="results-header-left" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-size: 1.1rem; font-weight: 600;">
+                        <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; stroke: #00A8E8; fill: none; stroke-width: 2;">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        Kaydedilen Dorklar
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+                    <input type="text" id="manual-dork-input" class="modern-input" style="flex: 1; padding: 14px 20px;" placeholder="Kendi dorkunuzu buraya yapıştırın veya yazın...">
+                    <button class="btn-generate-modern" style="padding: 14px 32px; font-size: 1rem; border-radius: 12px; box-shadow: none;" onclick="addManualDork()">Ekle</button>
+                </div>
+
+                <div id="vault-list"></div>
+            </section>
+        </div>
+
+        <div class="content-area page-content" id="page-settings" style="display:none">
+            <section class="settings-page">
+                <div class="settings-header" style="text-align: center; margin-bottom: 48px;">
+                    <svg viewBox="0 0 24 24" style="width: 64px; height: 64px; stroke: #00A8E8; fill: none; stroke-width: 1.5; margin-bottom: 16px; filter: drop-shadow(0 0 10px rgba(0,168,232,0.3));">
+                        <path
+                            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <h1 style="font-size: 2.5rem; color: #FFFFFF; margin-bottom: 8px;">Ayarlar</h1>
+                    <p style="color: #8a9bb8; font-size: 1.1rem;">Dork Generator tercihlerinizi ve sistem ayarlarını buradan yönetebilirsiniz.</p>
+                </div>
+
+                <div class="settings-group">
+                    <div class="settings-group-title">Genel Tercihler</div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Tema (Görünüm)</div>
+                            <div class="setting-desc">Karanlık (Dark) veya Aydınlık (Light) tema seçimi.</div>
+                        </div>
+                        <div class="theme-toggle" id="theme-toggle">
+                            <div class="toggle-option active" data-theme="dark">
+                                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                                Dark
+                            </div>
+                            <div class="toggle-option" data-theme="light">
+                                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;">
+                                    <circle cx="12" cy="12" r="5" />
+                                    <line x1="12" y1="1" x2="12" y2="3" />
+                                    <line x1="12" y1="21" x2="12" y2="23" />
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                                    <line x1="1" y1="12" x2="3" y2="12" />
+                                    <line x1="21" y1="12" x2="23" y2="12" />
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                                    <line x1="18.36" y1="4.22" x2="19.78" y2="5.64" />
+                                </svg>
+                                Light
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Otomatik Kopyala</div>
+                            <div class="setting-desc">Dork oluşturulduğunda otomatik olarak panoya kopyalar.</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="setting-autocopy">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <div class="settings-group-title">Veri Yönetimi</div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Kasayı Temizle</div>
+                            <div class="setting-desc">Vault içerisindeki tüm kaydedilmiş dorkları kalıcı olarak siler.</div>
+                        </div>
+                        <button class="btn-trash-modern" onclick="clearVault()">
+                            <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            Tümünü Sil
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <div class="settings-group-title">Hakkında</div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Telif Hakkı</div>
+                            <div class="setting-desc">YILDIZ CTI tarafından tüm hakları saklı tutulur.</div>
+                        </div>
+                        <span class="version-badge" style="background: rgba(0,168,232,0.1); color: #00A8E8; border: 1px solid rgba(0,168,232,0.3); padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 0.85rem;">v2.0.0</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="content-area page-content" id="page-profile" style="display:none">
+            <section class="profile-header" style="text-align: center; margin-bottom: 40px; margin-top: 40px;">
+                <div class="profile-avatar-large" style="width: 120px; height: 120px; margin: 0 auto 20px auto; background: url('vega-logo.jpg') center/cover no-repeat; border-radius: 50%; box-shadow: 0 0 30px rgba(255, 255, 255, 0.2); border: 2px solid rgba(255,255,255,0.1);">
+                </div>
+                <h1 style="font-size: 3rem; color: var(--text-primary); margin-bottom: 10px; text-shadow: 0 0 10px rgba(var(--text-primary-rgb), 0.5);">Vega</h1>
+                <p style="color: var(--accent-blue); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.9rem;">Lyra Takımyıldızı</p>
+            </section>
+
+            <div class="settings-group" style="max-width: 800px; margin: 0 auto;">
+                <div class="settings-group-title">Yıldız Bilgisi</div>
+                <div class="setting-item" style="padding: 30px; display: block;">
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin: 0;">
+                        Vega, Lyra takımyıldızının en parlak yıldızı olup gece gökyüzündeki en parlak beşinci yıldızdır. Dünyadan yaklaşık 25 ışık yılı uzaklıkta bulunan bu yıldız, mavimsi beyaz ışığıyla özellikle yaz aylarında kuzey yarımküreden rahatlıkla gözlemlenebilir.
+                    </p>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 40px; text-align: center; background: rgba(var(--text-primary-rgb), 0.02); border-radius: 15px; border: 1px solid rgba(var(--text-primary-rgb), 0.05);">
+                    <svg viewBox="0 0 24 24" style="width: 40px; height: 40px; stroke: var(--text-muted); fill: none; stroke-width: 1; margin-bottom: 20px; opacity: 0.5;">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <h2 style="font-size: 1.5rem; font-style: italic; font-weight: 400; color: var(--text-primary); margin: 0; line-height: 1.5;">
+                        "Yıldızlar gündüzleri sadece saklanır. Aslında hep oradadırlar."
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="snackbar" id="snackbar"></div>
+
+    <script src="app.js?v=7"></script>
+</body>
+
+</html>
